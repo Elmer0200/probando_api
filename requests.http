@@ -2,7 +2,7 @@
 ### Variables
 ### ===========================================
 
-@baseUrl = https://probando-api-3.onrender.com/
+@baseUrl = https://probando-api-3.onrender.com
 
 ### ===========================================
 ### GET /
