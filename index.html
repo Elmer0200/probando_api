@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Creativo | Diseño y Desarrollo Web</title>
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para iconos limpios y ligeros -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logotipo -->
+                <a href="#inicio" class="flex items-center gap-2 group">
+                    <div class="bg-brand-600 text-white p-2 rounded-xl group-hover:bg-brand-700 transition-colors">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Nova<span class="text-brand-600">Web</span></span>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Inicio</a>
+                    <a href="#galeria" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Galería</a>
+                    <a href="#servicios" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Servicios</a>
+                    <a href="#contacto" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Contacto</a>
+                    <a href="#contacto" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-sm transition-all">
+                        Empezar Proyecto
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable (Móvil) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Inicio</a>
+            <a href="#galeria" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Galería</a>
+            <a href="#servicios" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Servicios</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== SECCIÓN PRINCIPAL (HERO) ==================== -->
+        <section id="inicio" class="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+            <!-- Decoración de fondo sutil -->
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.brand.100),white)] opacity-60"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Contenido textual -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                            Disponible para nuevos proyectos
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                            Creamos experiencias digitales <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">simples y memorables</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Transformamos tus ideas en sitios web rápidos, modernos y adaptables a cualquier pantalla. Listos para impulsar tu marca al siguiente nivel.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#galeria" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all">
+                                Explorar Galería
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                                Contáctanos
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Imagen destacada Hero -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/60 bg-white p-2">
+                            <img 
+                                src="https://picsum.photos/id/180/800/650" 
+                                alt="Espacio de trabajo moderno con laptop" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x650/e2e8f0/1e293b?text=Espacio+Creativo';"
+                                class="w-full h-auto rounded-xl object-cover aspect-[4/3]"
+                            >
+                            <!-- Tarjeta flotante decorativa -->
+                            <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3">
+                                <div class="bg-emerald-100 text-emerald-600 p-2.5 rounded-lg">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Rendimiento Óptimo</p>
+                                    <p class="text-sm font-bold text-slate-900">100% Responsivo & Rápido</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN DE GALERÍA / PROYECTOS ==================== -->
+        <section id="galeria" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Encabezado de sección -->
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">Nuestra Galería Visual</h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Una selección de proyectos recientes, fotografía minimalista y arquitectura moderna diseñada con atención al detalle.
+                    </p>
+                </div>
+
+                <!-- Grid de Tarjetas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tarjeta 1 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/1015/600/400" 
+                                alt="Paisaje natural de montañas y río" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Naturaleza';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Fotografía
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Horizontes Naturales</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Exploración visual de paisajes serenos y la armonía entre la luz natural y los espacios abiertos.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/1033/600/400" 
+                                alt="Arquitectura urbana moderna" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Arquitectura';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Arquitectura
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Geometría Urbana</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Líneas limpias, estructuras contemporáneas y diseño minimalista aplicado a entornos metropolitanos.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/119/600/400" 
+                                alt="Tecnología y desarrollo digital" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Tecnologia';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Diseño Web
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Interfaces Intuitivas</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Creación de productos digitales centrados en el usuario con navegación fluida y estética cuidada.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 4 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/1060/600/400" 
+                                alt="Taza de café artesanal" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Estilo+de+Vida';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Branding
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Identidad de Marca</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Construcción de marcas auténticas que conectan emocionalmente con su audiencia desde el primer vistazo.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 5 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/20/600/400" 
+                                alt="Cuaderno y herramientas de bocetado" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Estrategia';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Estrategia
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Planificación Creativa</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Desde el primer boceto hasta el despliegue final, cada etapa está pensada para maximizar resultados.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 6 -->
+                    <article class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative overflow-hidden aspect-[16/10] bg-slate-200">
+                            <img 
+                                src="https://picsum.photos/id/1040/600/400" 
+                                alt="Castillo histórico rodeado de bosque" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/cbd5e1/334155?text=Cultura';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                Editorial
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">Narrativa Visual</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Contamos historias a través de composiciones fotográficas y tipografía editorial elegante.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN DE SERVICIOS / CARACTERÍSTICAS ==================== -->
+        <section id="servicios" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">Nuestros Servicios</h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Soluciones prácticas y eficientes diseñadas para que tu presencia en internet destaque sin complicaciones técnicas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Servicio 1 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Diseño Web Responsivo</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Sitios que se adaptan perfectamente a teléfonos móviles, tabletas y pantallas de escritorio manteniendo una estética impecable.
+                        </p>
+                    </div>
+
+                    <!-- Servicio 2 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Despliegue Ultrarrápido</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Código limpio y ligero en un solo archivo listo para subirse a cualquier hosting, GitHub Pages, Netlify o Vercel en segundos.
+                        </p>
+                    </div>
+
+                    <!-- Servicio 3 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Optimización SEO Base</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Estructura semántica HTML5 que facilita la indexación en motores de búsqueda y mejora la accesibilidad web.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN DE CONTACTO ==================== -->
+        <section id="contacto" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 rounded-3xl p-8 sm:p-12 shadow-xl text-white overflow-hidden relative">
+                    <!-- Decoración sutil -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+                        <!-- Info lateral -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <h2 class="text-3xl font-bold tracking-tight">Hablemos de tu idea</h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Completa el formulario y nos pondremos en contacto contigo lo antes posible para ayudarte a lanzar tu proyecto.
+                            </p>
+                            
+                            <div class="space-y-4 pt-2 text-sm text-slate-300">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="mail" class="w-5 h-5 text-brand-400"></i>
+                                    <span>hola@novaweb-ejemplo.com</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-brand-400"></i>
+                                    <span>Ciudad Digital, Remoto</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulario funcional -->
+                        <div class="lg:col-span-7 bg-white text-slate-800 p-6 sm:p-8 rounded-2xl shadow-lg">
+                            <form id="contact-form" class="space-y-4">
+                                <div>
+                                    <label for="nombre" class="block text-sm font-medium text-slate-700 mb-1">Nombre completo</label>
+                                    <input 
+                                        type="text" 
+                                        id="nombre" 
+                                        name="nombre" 
+                                        required 
+                                        placeholder="Ej. María García"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all text-sm"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Correo electrónico</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        required 
+                                        placeholder="maria@ejemplo.com"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all text-sm"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label for="mensaje" class="block text-sm font-medium text-slate-700 mb-1">Mensaje</label>
+                                    <textarea 
+                                        id="mensaje" 
+                                        name="mensaje" 
+                                        rows="3" 
+                                        required 
+                                        placeholder="Cuéntanos brevemente qué necesitas..."
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all text-sm resize-none"
+                                    ></textarea>
+                                </div>
+
+                                <button 
+                                    type="submit" 
+                                    id="submit-btn"
+                                    class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2"
+                                >
+                                    <span>Enviar Mensaje</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+
+                            <!-- Caja de Feedback Visual (Oculta inicialmente) -->
+                            <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold">¡Mensaje enviado con éxito!</p>
+                                    <p id="feedback-detail" class="text-emerald-700 mt-0.5 text-xs"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="bg-brand-600 text-white p-1.5 rounded-lg">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-slate-900">NovaWeb</span>
+            </div>
+            
+            <p class="text-sm text-slate-500 text-center">
+                &copy; <span id="current-year"></span> NovaWeb Estudio. Todos los derechos reservados.
+            </p>
+
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="#inicio" aria-label="Volver arriba" class="hover:text-brand-600 transition-colors p-2 rounded-lg hover:bg-slate-200/50">
+                    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Inicializar iconos de Lucide
+            lucide.createIcons();
+
+            // 2. Actualizar año automáticamente en el footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 3. Control del menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Cerrar menú móvil al hacer clic en un enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 4. Manejo del formulario de contacto con feedback visual
+            const contactForm = document.getElementById('contact-form');
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackDetail = document.getElementById('feedback-detail');
+            const submitBtn = document.getElementById('submit-btn');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Evita recargar la página
+
+                try {
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const email = document.getElementById('email').value.trim();
+
+                    // Estado de carga simulado
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                    submitBtn.innerHTML = '<span>Enviando...</span>';
+
+                    setTimeout(() => {
+                        // Mostrar mensaje de éxito
+                        feedbackDetail.textContent = `Gracias ${nombre}, hemos recibido tu consulta y responderemos pronto a ${email}.`;
+                        feedbackBox.classList.remove('hidden');
+
+                        // Limpiar formulario y restaurar botón
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                        submitBtn.innerHTML = '<span>Enviar Mensaje</span><i data-lucide="send" class="w-4 h-4"></i>';
+                        lucide.createIcons();
+
+                        // Ocultar mensaje tras 6 segundos
+                        setTimeout(() => {
+                            feedbackBox.classList.add('hidden');
+                        }, 6000);
+                    }, 600);
+                } catch (error) {
+                    console.error('Error al procesar el formulario:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
