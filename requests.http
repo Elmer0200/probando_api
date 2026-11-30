@@ -1,0 +1,64 @@
+### ===========================================
+### Variables
+### ===========================================
+
+@baseUrl = https://probando-api-3.onrender.com/
+
+### ===========================================
+### GET /
+### ===========================================
+
+GET {{baseUrl}}/
+Accept: application/json
+
+### ===========================================
+### GET /usuario/{cargo}/{id}
+### ===========================================
+
+GET {{baseUrl}}/usuario/docente/100
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/usuario/administrador/200
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/usuario/estudiante/300
+Accept: application/json
+
+### ===========================================
+### POST /usuario/{cargo}/{id}
+### ===========================================
+
+POST {{baseUrl}}/usuario/docente/100
+Content-Type: application/json
+
+{
+    "nombre": "Juan Perez",
+    "edad": 35,
+    "ciudad": "Juliaca"
+}
+
+###
+
+POST {{baseUrl}}/usuario/administrador/200
+Content-Type: application/json
+
+{
+    "nombre": "Maria Gomez",
+    "activo": true,
+    "telefono": "987654321"
+}
+
+###
+
+POST {{baseUrl}}/usuario/estudiante/300
+Content-Type: application/json
+
+{
+    "nombre": "Carlos Quispe",
+    "carrera": "Ingenieria Estadistica e Informatica",
+    "semestre": 8
+}
